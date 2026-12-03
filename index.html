@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed: a gallery exhibition that turns into a public-health report
    IDEA an exhibition catalogue: dark gallery wall, real paintings lit, wall-label captions
@@ -13,7 +13,7 @@
    LAYOUT laptop: question over two paintings side by side; phone: question, paintings stacked small */
 :root{color-scheme:dark;--bg:#141210;--wall:#1c1916;--card:#221e1a;--ink:#f3eee6;--mute:#b3aa9d;--line:#3a342d;--shock:#ff6b57;--calm:#8fb3ff;--gold:#e9c46a}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Newsreader',Georgia,serif;margin:0;overflow-x:clip}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1180px;margin:0 auto}
 h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
@@ -21,7 +21,9 @@ h1{font-size:clamp(40px,6.4vw,84px)}
 h2{font-size:clamp(30px,4vw,52px);max-width:24ch}
 h3{font-size:26px}
 p{margin:.6em 0;max-width:66ch}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch}
+.lede{font-size:clamp(18px,1.7vw,21px);color:var(--mute);max-width:60ch}
+.thesis{color:var(--ink);font-size:clamp(20px,2vw,25px);line-height:1.4}
+.thesis b{font-weight:500;color:var(--gold)}
 .kicker{color:var(--gold);font-size:15px;font-weight:500;margin-bottom:14px}
 a{color:var(--gold)}
 .hero{background:radial-gradient(120% 80% at 50% 0%,#2a241e 0%,var(--bg) 70%)}
@@ -34,7 +36,7 @@ a{color:var(--gold)}
 .label{margin-top:12px;font-size:14px;color:var(--mute)}
 .label b{color:var(--ink);font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;display:block}
 .prompt{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mute)}
-.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font:600 15px 'Newsreader',Georgia,serif;cursor:pointer;min-height:44px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn:hover{filter:brightness(1.1)}
 .reveal{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -49,11 +51,17 @@ a{color:var(--gold)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:28px}
 .fig{position:relative;min-height:360px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--wall);stroke-width:4px}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px}
-.strip figure{margin:0;scroll-snap-align:start;background:var(--card);padding:12px;border-radius:6px}
-.strip img{width:100%;height:170px;object-fit:cover;display:block}
-.strip figcaption{font-size:14px;margin-top:10px}
+svg text{font:13px 'Newsreader',Georgia,serif;fill:var(--mute);paint-order:stroke;stroke:var(--wall);stroke-width:4px}
+.strip{overflow:hidden;margin:44px calc(-1*max(5vw,16px)) 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:24px;width:max-content;animation:roll 48s linear infinite;padding:6px 0}
+.strip:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(calc(-50% - 12px))}}
+.strip figure{margin:0;width:clamp(260px,30vw,360px);background:var(--card);padding:14px;border-radius:8px;transition:transform .3s}
+.strip figure:hover{transform:translateY(-6px)}
+.strip img{width:100%;height:clamp(260px,28vw,380px);object-fit:cover;display:block;border-radius:3px}
+.strip figcaption{font-size:15px;margin-top:12px}
+.strip figcaption b{font-family:'Instrument Serif',serif;font-weight:400;font-size:24px}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.track{animation:none}}
 .meter{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%}
 .report{background:#f4f1ea;color:#191714}
@@ -61,7 +69,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 .report svg text{fill:#5d564c;stroke:#f4f1ea}
 .report .kicker{color:#a23b2a}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
-.tab{border:1px solid #cfc8bb;background:#fff;color:#191714;border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.tab{border:1px solid #cfc8bb;background:#fff;color:#191714;border-radius:999px;padding:10px 16px;font:500 14px 'Newsreader',Georgia,serif;cursor:pointer;min-height:44px}
 .tab[aria-selected=true]{background:#191714;color:#f4f1ea;border-color:#191714}
 .chartwrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:center}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
@@ -75,9 +83,14 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
 .why div{border-top:2px solid var(--gold);padding-top:14px}
 .why h3{font-size:24px;margin-bottom:6px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin-top:30px;border:1px solid var(--line)}
-.nums div{background:var(--bg);padding:20px}
-.nums strong{font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,48px);font-weight:400;display:block;line-height:1;white-space:nowrap}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:30px;border:1px solid var(--line)}
+.nums div{background:var(--bg);padding:24px;transition:background .25s,transform .25s;cursor:default;position:relative}
+.nums div:hover,.nums div:focus{background:#231f1a;outline:none}
+.nums div:hover strong,.nums div:focus strong{color:var(--gold)}
+.nums em{display:block;font-style:normal;color:var(--ink);font-size:14.5px;margin-top:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s}
+.nums div:hover em,.nums div:focus em{max-height:120px;opacity:1}
+@media(hover:none){.nums em{max-height:none;opacity:1}}
+.nums strong{font-family:'Instrument Serif',serif;font-size:clamp(40px,5vw,64px);transition:color .25s;font-weight:400;display:block;line-height:1;white-space:nowrap}
 .nums span{color:var(--mute);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:28px;counter-reset:s}
 .steps div{padding-left:44px;position:relative}
@@ -98,7 +111,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <section class="band hero"><div class="in">
   <div class="kicker">Does shock hold our attention?</div>
   <h1>Which painting held people's eyes longer?</h1>
-  <p class="lede">Eighteen strangers looked at each of these for 15 seconds while an eye tracker recorded every glance. One painting is a famous image of terror. The other is the calmest smile in art. Make your guess.</p>
+  <p class="lede thesis">This project asks one question: <b>do shocking images hold our attention longer than calm ones?</b> It matters because artists and cigarette warnings both rely on shock to make people look.</p>
+  <p class="lede">Eighteen people looked at each painting below for 15 seconds while an eye tracker recorded every glance. One is a famous image of terror, the other a calm portrait. Which one do you think held their eyes longer?</p>
   <div class="pair">
     <button class="frame" id="pA" aria-label="Guess The Scream"><div class="art"><img alt="The Scream, Edvard Munch, 1893"><canvas></canvas></div><div class="label"><b>The Scream</b>Edvard Munch, 1893</div></button>
     <button class="frame" id="pB" aria-label="Guess the Mona Lisa"><div class="art"><img alt="Mona Lisa, Leonardo da Vinci"><canvas></canvas></div><div class="label"><b>Mona Lisa</b>Leonardo da Vinci, c. 1503</div></button>
@@ -107,15 +121,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <div class="reveal" id="reveal" hidden>
     <div>
       <div class="big" id="verdict">Neither, really.</div>
-      <p>Watch where viewers actually looked. Each dot is one fixation from a real person, replayed at true speed.</p>
+      <p>Each dot is one spot a real viewer looked at, replayed at real speed.</p>
       <div class="timer"><i id="bar"></i></div>
       <div style="display:flex;justify-content:space-between;color:var(--mute);font-size:13px"><span id="clock">0.0 s</span><span>15 s</span></div>
       <div class="prompt"><button class="btn" id="replay">Replay</button></div>
     </div>
     <div>
-      <p style="margin-top:0">Share of glances landing on a part of the painting that viewer hadn't looked at yet:</p>
+      <p style="margin-top:0">How often viewers looked at a part of the painting they hadn't seen yet:</p>
       <div class="duo" id="duo"></div>
-      <p style="color:var(--mute);font-size:14px">In both paintings, curiosity collapses within seconds. The terror doesn't change that. Across 181 paintings, the same thing happens every time.</p>
+      <p style="color:var(--mute);font-size:15px">On both paintings, people explore a lot at first and have mostly stopped by 15 seconds. The scary painting doesn't change that, and the same thing happened across 181 paintings.</p>
     </div>
   </div>
 </div></section>
@@ -123,36 +137,36 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <section class="band wall"><div class="in">
   <div class="kicker">What we studied</div>
   <h2>Do shocking images hold attention longer than calm ones?</h2>
-  <p class="lede">Artists and health officials both bet on shock. I tested that bet at two timescales: where one person's eyes go in 15 seconds, and what a whole city searches for over the following months.</p>
+  <p class="lede">Artists and health officials both bet on shock. I tested that bet twice. First, I looked at where people's eyes go while they look at a painting for 15 seconds. Second, I looked at how many people searched online for help to quit smoking in the months after shocking cigarette warnings came in.</p>
   <div class="nums" id="nums"></div>
 </div></section>
 
 <section class="band"><div class="in">
-  <div class="kicker">Finding 1 · Paintings, measured in seconds</div>
+  <div class="kicker">Finding 1: paintings, over 15 seconds</div>
   <h2>Shocking paintings did not hold people's eyes any longer than calm ones.</h2>
   <div class="grid2">
     <div>
       <div class="big"><span id="n0">70%</span> → <span id="n1">25%</span></div>
-      <p style="color:var(--ink);font-weight:500;margin-top:14px">On every painting, people stop exploring after a few seconds.</p><p>In the first three seconds, about 70% of glances go somewhere new. By seconds 12 to 15, only about 25% do, and each glance gets longer (430 ms up to 471 ms). Viewers stop searching and start dwelling.</p>
-      <p style="color:var(--mute)">Paintings scored most unsettling (top quarter, 40 works) and calmest (bottom quarter, 51 works) follow almost the same curve. None of the differences come close to significance (all p &gt; 0.3), even after accounting for faces and landscapes.</p>
+      <p style="color:var(--ink);font-weight:500;margin-top:14px">On every painting, people stop exploring after a few seconds.</p><p>In the first 3 seconds, 70% of glances land on a new part of the painting. After 12 seconds, only 25% do. People stop searching and start staring at what they have already found.</p>
+      <p style="color:var(--mute)">This happened just as fast on the 40 most unsettling paintings as on the 51 calmest. The difference was too small to be more than chance (all p &gt; 0.3).</p>
     </div>
     <div class="fig" id="curve"></div>
   </div>
   <div class="strip" id="strip"></div>
-  <p style="color:var(--mute);font-size:13px">Bar shows the predicted share of viewers who would report fear or disgust. The scores come from a model trained on 4,105 paintings that people rated.</p>
+  <p style="color:var(--mute);font-size:14px">The bar shows how unsettling each painting is, scored by a computer model that learned from 4,105 paintings people rated for fear and disgust. Hover to pause.</p>
 </div></section>
 
 <section class="band report"><div class="in">
-  <div class="kicker">Finding 2 · Tobacco warnings, measured in months</div>
-  <h2>After new graphic warnings, interest in quitting rose, then faded within about a year.</h2>
-  <p class="lede">I tracked Google searches for “quit smoking” in Australia and 戒煙 in Hong Kong, month by month, around each new policy.</p>
+  <div class="kicker">Finding 2: cigarette warnings, over months</div>
+  <h2>After shocking cigarette warnings came in, more people searched for help to quit. Within a year, searches were back to normal.</h2>
+  <p class="lede">I counted Google searches for “quit smoking” in Australia and 戒煙 (“quit smoking” in Chinese) in Hong Kong, month by month, before and after each new rule.</p>
   <div class="packs">
     <figure><img id="img07" alt="Mock-up of a Hong Kong cigarette pack with a warning covering 50% of the front, 2007 rules"><figcaption><b>Hong Kong, 2007 rules</b><br>Warning covers 50% of the pack</figcaption></figure>
     <figure><img id="img18" alt="Mock-up of a Hong Kong cigarette pack with a warning covering 85% of the front, 2018 rules"><figcaption><b>Hong Kong, 2018 rules</b><br>Warning covers 85%, twelve images in rotation</figcaption></figure>
     <figure><img id="imgau" alt="Plain-packaged cigarettes on a shelf in Australia, 2024"><figcaption><b>Australia, plain packs</b><br>Since 2012: no logos, 75% warning on the front</figcaption></figure>
   </div>
   <p class="mute" style="font-size:13px">Images: Hong Kong pack mock-ups by Stomatapoll (CC0); Australian shelf photo by Chris Olszewski (CC BY-SA 4.0); both via Wikimedia Commons.</p>
-  <h3 style="margin-top:34px">How much more people searched “quit smoking” than in a normal year</h3>
+  <h3 style="margin-top:34px">Searches for “quit smoking”, compared with a normal year</h3>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="chartwrap">
     <div class="fig" id="trend" style="min-height:320px"></div>
@@ -166,28 +180,28 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <section class="band"><div class="in">
   <div class="kicker">What this means</div>
-  <h2>Shock grabs attention, but only briefly. Health warnings should be refreshed before they fade.</h2>
+  <h2>Shock grabs attention, but only for a short time. So cigarette warnings should be changed regularly, before people stop noticing them.</h2>
   <div class="why">
-    <div><h3>Warnings have a shelf life</h3><p class="mute" style="color:var(--mute)">After Australia's 2006 graphic warnings, searches ran 47% above a normal year in the first month and fell below normal by month six. A warning set that never changes is spending its impact once.</p></div>
-    <div><h3>Price shocks fade faster</h3><p style="color:var(--mute)">The 2010 tax rise sent searches up 55% in a week, and the effect was gone within a month. Different shocks wear off on different clocks.</p></div>
-    <div><h3>Searches aren't the whole story</h3><p style="color:var(--mute)">Plain packaging in 2012 barely moved searches, yet Quitline calls rose 78% (Young et al., MJA 2014). What a city looks up and what it does can diverge.</p></div>
+    <div><h3>Warnings stop working within months</h3><p class="mute" style="color:var(--mute)">After Australia's 2006 graphic warnings, searches ran 47% above a normal year in the first month and fell below normal by month six. A warning that never changes uses up its effect early.</p></div>
+    <div><h3>Price rises fade even faster</h3><p style="color:var(--mute)">When Australia raised tobacco tax by 25% in 2010, searches jumped 55% in the first week and were back to normal within a month.</p></div>
+    <div><h3>Searching is not the same as quitting</h3><p style="color:var(--mute)">Plain packs in 2012 barely changed searches, but calls to Australia's quit-smoking helpline rose 78% (Young et al., 2014). People can act without searching first.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="in">
-  <div class="kicker">How it was done</div>
+  <div class="kicker">Method</div>
   <h2>How I did it</h2>
   <div class="steps">
-    <div><h3>Real gaze, not a webcam</h3><p>AVAtt (2026, CC0) recorded 152 adults with a Tobii eye tracker at 30 Hz, free-viewing 283 paintings from 16 art movements. I used every fixation: position, start time and length.</p></div>
-    <div><h3>Scoring “unsettling”</h3><p>Only 16 AVAtt paintings appear in WikiArt Emotions, where at least 10 people rated each of 4,105 artworks. So I trained a model on those human ratings (CLIP image features with ridge regression) to predict the share of viewers reporting fear or disgust. On the 16 shared paintings it ranks them close to the human order (Spearman 0.79). Across all 4,105 it is weak (0.22), so treat scores as rough.</p></div>
-    <div><h3>Measuring wear-out in seconds</h3><p>For 181 paintings shown for 15 seconds, I split the painting into a 6 by 6 grid and tracked, every 3 seconds, the share of glances landing on a cell that viewer hadn't visited yet, plus fixation length and time on the first hotspot.</p></div>
-    <div><h3>Measuring wear-out in months</h3><p>Weekly Google Trends data for 2004 to 2008 and 2010 to 2014 (Australia) and 2015 to 2020 (Hong Kong). I compared each policy's effect against the 26 weeks before it, and against the same months in neighbouring years to control for seasons.</p></div>
+    <div><h3>Real eye-tracking data</h3><p>The AVAtt dataset (2026, free to use) recorded 152 adults looking at 283 paintings with a professional eye tracker. I used every glance: where it landed, when, and for how long.</p></div>
+    <div><h3>Rating how unsettling each painting is</h3><p>A separate dataset, WikiArt Emotions, has 4,105 paintings that at least 10 people each rated for fear and disgust. I trained a computer model on those ratings, then used it to score the 283 eye-tracking paintings. On the 16 paintings in both datasets, the model's ranking closely matched people's (0.79, where 1 is perfect). Across all 4,105 it was weak (0.22), so the scores are rough.</p></div>
+    <div><h3>Measuring how fast people stop exploring</h3><p>For the 181 paintings shown for 15 seconds, I split each one into a 6 by 6 grid. Every 3 seconds, I counted how many glances landed on a square that viewer had not looked at yet.</p></div>
+    <div><h3>Measuring how fast searches return to normal</h3><p>I used Google Trends search data for Australia and Hong Kong. For each month after a new rule, I compared searches with the same month one year before and one year after, so normal seasonal changes, such as New Year resolutions, don't count.</p></div>
   </div>
 </div></section>
 
 <section class="band wall"><div class="in">
   <div class="kicker">Limits and next steps</div>
-  <h2>What this can't tell us yet</h2>
+  <h2>What this study can't tell us yet</h2>
   <div class="limits">
     <ul>
       <li><b>Mild shock.</b> AVAtt is mostly landscapes and Impressionism. Its most unsettling works are Guernica and The Scream, not graphic images.</li>
@@ -244,13 +258,14 @@ Promise.resolve(window.__D).then(D=>{
     s+=labs.map((l,i)=>(W<520&&i%2)?'':`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${l}</text>`).join('');
     s+=line(BL.calm.new,'var(--calm)',3)+line(BL.unsettling.new,'var(--shock)',3);
     s+=`<text x="${x(4)+10}" y="${y(BL.unsettling.new[4])-6}" style="fill:var(--shock)">Unsettling</text><text x="${x(4)+10}" y="${y(BL.calm.new[4])+16}" style="fill:var(--calm)">Calm</text>`;
-    s+=`<text x="${m.l+6}" y="${m.t+4}">Glances on a new area</text>`;
+    s+=`<text x="${m.l+6}" y="${m.t+4}">Glances that land on a new spot</text>`;
     cs.innerHTML=`<svg>${s}</svg>`};
   new ResizeObserver(dc).observe(cs);
 
   // strip
   const order=['avatt_0225','avatt_0030','avatt_0003','avatt_0001','avatt_0227','avatt_0233'];
-  $('#strip').innerHTML=order.map(id=>{const p=P[id];const c=curve(p);const col=p.score>.2?'var(--shock)':'var(--calm)';return `<figure><img src="${p.img}" alt="${p.title}"><figcaption><b style="font-weight:500">${p.title}</b><br><span style="color:var(--mute)">${p.artist}</span><div class="meter"><i style="width:${p.score/.3*100}%;background:${col}"></i></div><span style="color:var(--mute);font-size:13px">Unsettling score ${p.score.toFixed(2)} · new-area glances ${Math.round(c[0]*100)}% → ${Math.round(c[4]*100)}%</span></figcaption></figure>`}).join('');
+  const cards=order.map(id=>{const p=P[id];const c=curve(p);const col=p.score>.2?'var(--shock)':'var(--calm)';return `<figure><img src="${p.img}" alt="${p.title}"><figcaption><b>${p.title}</b><br><span style="color:var(--mute)">${p.artist}</span><div class="meter"><i style="width:${p.score/.3*100}%;background:${col}"></i></div><span style="color:var(--mute);font-size:13px">Unsettling score ${p.score.toFixed(2)}<br>Glances on new spots: ${Math.round(c[0]*100)}% at the start → ${Math.round(c[4]*100)}% at the end</span></figcaption></figure>`}).join('');
+  $('#strip').innerHTML=`<div class="track">${cards}${cards.replace(/<figure>/g,'<figure aria-hidden="true">')}</div>`;
 
   // Part 2
   $('#img07').src=D.hk2007;$('#img18').src=D.hk2018;$('#imgau').src=D.au2024;
@@ -268,13 +283,18 @@ Promise.resolve(window.__D).then(D=>{
     const x0=m.l+R.findIndex(r=>r[0]===0)*bw;
     g+=`<rect x="${x0}" y="${m.t}" width="${bw*7}" height="${H-m.t-m.b}" fill="#a23b2a" opacity=".06"/>`;
     g+=R.map(([k,v],i)=>{const c=Math.max(lo,Math.min(hi,v));const yy=Math.min(y(0),y(c)),hh=Math.abs(y(c)-y(0));return `<rect x="${m.l+i*bw+bw*.15}" y="${yy}" width="${bw*.7}" height="${Math.max(hh,1)}" rx="2" fill="${v>=0?'#c8432f':'#7d93b8'}"/>`+((W>=520||k%3===0)?`<text x="${m.l+i*bw+bw/2}" y="${H-m.b+16}" text-anchor="middle">${k===0?'Launch':(k>0?'+':'')+(k===0?'':k)}</text>`:'')}).join('');
-    g+=`<text x="${x0+4}" y="${m.t-8}" style="fill:#a23b2a;font-weight:600">Policy starts → first 6 months</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">Months from launch</text>`;
+    g+=`<text x="${x0+4}" y="${m.t-8}" style="fill:#a23b2a;font-weight:600">New rule starts → first 6 months</text><text x="${W-m.r}" y="${H-6}" text-anchor="end">Months after the new rule</text>`;
     tr.innerHTML=`<svg>${g}</svg>`;$('#tbig').textContent=e.big;$('#tnote').textContent=e.note};
   new ResizeObserver(dt).observe(tr);
 
   // numbers
   const S=D.stats;
-  $('#nums').innerHTML=[[fmt(S.fixations),'eye fixations analysed','AVAtt eye-tracking dataset, 2026'],[S.viewers,'adult viewers','AVAtt, Tobii eye tracker'],[S.paintings,'paintings from 16 art movements','AVAtt (CC0 licence)'],[fmt(S.rated),'paintings rated for emotion by 10+ people each','WikiArt Emotions, 2018'],[S.weeks,'weeks of search data, plus 22 years monthly','Google Trends'],['4','tobacco policies compared','Australia 2006, 2010, 2012; Hong Kong 2018'],['2','places: Australia and Hong Kong','Plus Quitline data, MJA 2014'],['0','new people recorded','All data public and anonymised']].map(([a,b,c])=>`<div><strong>${a}</strong><span>${b}</span><small>${c}</small></div>`).join('');
+  const T=[[S.fixations,'','eye glances analysed','AVAtt eye-tracking dataset, 2026','Each glance has a position, a start time and a length.'],[S.viewers,'','adults tracked','AVAtt, professional eye tracker','About 16 viewers looked at each painting.'],[S.paintings,'','paintings from 16 art styles','AVAtt (free to use)','From the Renaissance to Chinese ink and Cubism.'],[S.rated,'','paintings rated for emotion','WikiArt Emotions, 2018','At least 10 people rated each one for fear, disgust and 18 other feelings.'],[S.weeks,'','weeks of search data','Google Trends','Plus 22 years of monthly data for the comparison chart.'],[4,'','cigarette rules compared','Australia 2006, 2010, 2012; Hong Kong 2018','Two warning changes, one plain-pack law and one tax rise.']];
+  $('#nums').innerHTML=T.map(([n,u,b,c,d])=>`<div tabindex="0"><strong data-n="${n}">0</strong><span>${b}</span><small>${c}</small><em>${d}</em></div>`).join('');
+  const count=el=>{const n=+el.dataset.n,t0=performance.now(),dur=1600;const st=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  const els=[...document.querySelectorAll('#nums strong')];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))els.forEach(el=>el.textContent=fmt(+el.dataset.n));
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io.unobserve(e.target)}}),{threshold:.4});els.forEach(el=>io.observe(el))}
 }).catch(e=>{$('#prompt').textContent='The data failed to load. Refresh to try again.'});
 }
 </script>
