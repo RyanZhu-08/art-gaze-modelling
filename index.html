@@ -106,6 +106,31 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(max-width:700px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.packs figure:last-child{grid-column:1/-1}}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.pair{gap:12px}.label b{font-size:18px}.fig{min-height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* spacing system: 8 / 16 / 24 / 40 / 64 */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px}
+.band{padding-block:clamp(72px,9vw,128px)}
+.hero{padding-block:clamp(56px,7vw,96px) clamp(72px,9vw,128px)}
+.kicker{margin:0 0 var(--s2)}
+h1+.lede,h2+.lede,h2+p{margin-top:var(--s3)}
+.lede+.lede{margin-top:var(--s2)}
+.pair,.nums,.grid2,.packs,.why,.steps,.limits,.reveal{margin-top:var(--s5)}
+.prompt{margin-top:var(--s3)}
+.strip{margin-top:var(--s5);margin-bottom:var(--s3)}
+.why,.steps{gap:var(--s4)}
+.limits{gap:var(--s5)}
+.grid2{gap:var(--s5)}
+.packs{gap:var(--s3)}
+.chartwrap{gap:var(--s4);margin-top:var(--s3)}
+.tabs{margin:var(--s3) 0 0}
+.report h3{margin-top:var(--s5)!important}
+.nums div{padding:var(--s4) var(--s3)}
+.why div{padding-top:var(--s3)}
+.why h3,.steps h3{margin-bottom:var(--s1)}
+.big+p{margin-top:var(--s3)!important}
+p.mute,.strip+p{margin-top:var(--s2)}
+footer.band{padding-block:var(--s4)!important}
+@media(max-width:600px){.pair,.nums,.grid2,.packs,.why,.steps,.limits,.reveal,.strip{margin-top:var(--s4)}.grid2,.limits{gap:var(--s4)}}
 </style>
 
 <section class="band hero"><div class="in">
@@ -188,7 +213,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band wall"><div class="in">
   <div class="kicker">Method</div>
   <h2>How I did it</h2>
   <div class="steps">
@@ -199,7 +224,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
-<section class="band wall"><div class="in">
+<section class="band"><div class="in">
   <div class="kicker">Limits and next steps</div>
   <h2>What this study can't tell us yet</h2>
   <div class="limits">
